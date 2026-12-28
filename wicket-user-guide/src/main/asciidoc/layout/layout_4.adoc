@@ -1,0 +1,121 @@
+////
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+////
+
+With Wicket we can apply markup inheritance using another approach based on the tag _<wicket:child>_. This tag is used inside the parent's markup to define where the children pages/panels can “inject” their custom markup extending the markup inherited from the parent component. 
+An example of a parent page using the tag _<wicket:child>_ is the following:
+
+[source,html]
+----
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+</head>
+<body>
+    This is parent body!
+    <wicket:child/>
+</body>
+</html>
+----
+
+The markup of a child page/panel must be placed inside the tag _<wicket:extend>_. Only the markup inside _<wicket:extend>_ will be included in final markup. Here is an example of child page markup:
+
+[source,html]
+----
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<body>
+    <wicket:extend>
+      This is child body!
+    </wicket:extend>
+</body>
+</html>
+----
+
+Considering the two pages seen above, the final markup generated for child page will be the following:
+
+[source,html]
+----
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<body>
+    This is parent body!
+    <wicket:child>
+      <wicket:extend>
+        This is child body!
+      </wicket:extend>
+    </wicket:child>
+</body>
+</html>
+----
+
+=== Our example revisited
+
+Applying _<wicket:child>_ tag to our layout example, we obtain the following markup for the main template page:
+
+[source,html]
+----
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org">
+<head>
+	<meta charset="utf-8">
+	<title wicket:id="pageTitle">Jug4Tenda</title>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to main content</a>
+<header id="header" wicket:id="headerPanel">header</header>
+<div id="body">
+	<nav id="menu" wicket:id="menuPanel">menu</nav>
+	<main id="content" tabindex="-1">
+		<wicket:child/>
+	</main>
+</div>
+<footer id="footer" wicket:id="footerPanel">footer</footer>
+</body>
+</html>
+----
+
+We have replaced the content component inside the _<main>_ element with the tag _<wicket:child>_. The _<main>_ element itself stays in the template: it is plain markup now, and it is still the target of the skip link. Going forward with our example we can build a login page creating class _SimpleLoginPage_ which extends the _JugTemplate_ page, but with a related markup file like this:
+
+[source,html]
+----
+<html>
+<head>
+</head>
+<body>
+   <wicket:extend>
+    <div class="login">
+       <form  id="loginForm" method="get">
+         <fieldset id="login" class="center">
+            <legend >Login</legend>               
+            <span >Username: </span><input type="text" id="username"/><br/>                                                                  
+            <span >Password: </span><input type="password" id="password" />
+            <p>
+               <input type="submit" name="login" value="login"/>
+            </p>
+         </fieldset>
+      </form>
+    </div>   
+   </wicket:extend>
+</body>
+</html>
+----
+
+As we can see this approach doesn't require to create custom panels to use as content area and it can be useful if we don't have to handle a GUI with a high degree of complexity.

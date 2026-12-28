@@ -1,0 +1,31 @@
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+
+    <form wicket:id="simpleUpload">
+	 <fieldset>
+	  <legend>Upload form</legend>
+    	<p>
+	        <div wicket:id="fileInput"></div>
+	    </p>
+	    <input type="submit" value="Upload!"/>
+	 </fieldset>
+    </form>
+
+	 <div>
+		<span wicket:id="uploadFeedback"></span>
+	 </div>
+
+    <div>
+      <h4>Current files in <span wicket:id="dir">(dir)</span>:</h4>
+      <table>
+        <tr wicket:id="fileList">
+            <td width="200"><span wicket:id="file">(file)</span></td>
+            <td><a href="#" wicket:id="delete"><img src="delete.gif" border="0"/></a></td>
+        </tr>
+      </table>
+    </div>
+
+</wicket:extend>
+</body>
+</html>

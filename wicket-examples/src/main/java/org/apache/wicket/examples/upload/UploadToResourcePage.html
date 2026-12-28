@@ -1,0 +1,37 @@
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+    <wicket:extend>
+
+		<div>
+		 <fieldset>
+			 <legend>Upload a file(s) to a <em>mounted resource</em></legend>
+			<div wicket:id="dropZone" class="upload-drop-zone">
+				<p>Drop files here, or choose them, as often as you like:</p>
+				<p>
+					<label wicket:for="fileInput">Files</label>
+					<input wicket:id="fileInput" type="file" multiple="multiple"/>
+				</p>
+				<ul wicket:id="fileList" class="file-list"></ul>
+			</div>
+			<form wicket:id="form">
+				<p>
+					<input wicket:id="allowToLeavePageWhileUploading" type="checkbox"/>
+					<label wicket:for="allowToLeavePageWhileUploading">Block leaving page while upload is happening?</label>
+				</p>
+			</form>
+			 <div>
+				 <span wicket:id="progress">[[upload progressbar]]</span>
+			 </div>
+			 <input wicket:id="upload" type="button" value="Upload to a resource"/>
+			 <input wicket:id="cancelUpload" type="button" value="Cancel upload via AJAX request"/>
+			 <input wicket:id="cancelUploadClientSide" type="button" value="Cancel upload at client side"/>
+			 <button wicket:id="counter" type="button">Click me</button>
+		 </fieldset>
+		</div>
+		<br/>
+		<div>
+			<span wicket:id="uploadFeedback"/>
+		</div>
+	</wicket:extend>
+</body>
+</html>

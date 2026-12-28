@@ -1,0 +1,38 @@
+////
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+////
+
+We can also specify where header contributors must be rendered inside <head> tag using the placeholder tag _<wicket:header-items/>_: 
+
+[source,html]
+----
+<head>
+  <meta charset="UTF-8"/>
+  <wicket:header-items/>
+  <wicket:link>
+    <script src="my-monkey-patch-of-wicket-ajax.js"></script>
+  </wicket:link>
+</head>
+----
+
+With the code above all header contributions done by using IHeaderResponse in your Java code or the special _<wicket:head>_ tag will be put between the <meta> and <script> elements, i.e. in the place of _<wicket:header-items/>_.
+
+Tag _<wicket:link>_ looks up the script in the package of the page and gives it the nonce that the <<security.adoc#_content_security_policy_csp,default Content Security Policy>> requires.
+
+This way you can make sure that some header item is always before or after the header items managed by Wicket.
+
+_<wicket:header-items/>_ can be used only in the page's <head> element and there could be at most one instance of it.
+

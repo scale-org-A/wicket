@@ -1,0 +1,34 @@
+////
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+////
+
+HTML provides a multi-line text input control with <textarea> tag. The Wicket counterpart for this kind of control is _org.apache.wicket.markup.html.form.TextArea_ component:
+
+*HTML:*
+
+[source,html]
+----
+<textarea wicket:id="description" rows="5" cols="40"></textarea>
+----
+
+*Java code:*
+
+[source,java]
+----
+form.add(new TextArea("description", Model.of("")));
+----
+
+Component TextArea is used just like any other single-line text field. To specify the size of the text area we can write attributes rows and cols directly in the markup file or we can create new attribute modifiers and add them to our TextArea component.
