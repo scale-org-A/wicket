@@ -31,7 +31,7 @@
 	</description>
 
 	<properties>
-		<asciidoctor-maven-plugin.version>2.2.6</asciidoctor-maven-plugin.version>
+		<asciidoctor-maven-plugin.version>3.3.0</asciidoctor-maven-plugin.version>
 		<fontsource.version>5.3.0</fontsource.version>
 		<japicmp.skip>true</japicmp.skip>
 	</properties>
